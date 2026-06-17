@@ -1,0 +1,96 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background-color: rgb(236, 230, 230);
+    padding: 80px 80px 0;
+}
+
+/* hero */
+
+header{
+    height: 95px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgb(236, 230, 230);
+    z-index: 100;
+}
+
+.nav{
+    display: flex;
+    justify-content: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.nav-link{
+    color: #851e90;
+    text-decoration: none;
+}
+
+.nav__menu{
+    display: flex;
+    padding: 10px;
+    list-style: none;
+}
+
+.nav__menu-item{
+    display: flex;
+    font-size: 20px;
+    line-height: 40px;
+    width: max-content;
+}
+.nav__menu-link{
+    padding: 20px;
+    border-radius: 7px;
+}
+
+.nav__menu-link::after{
+    content: "";
+    height: 4px;
+    width: 0;
+    display: block;
+    background-color: #851e90;
+    transition: all 450ms;
+}
+
+.nav__menu-link:hover::after{
+    width: 100%;
+}
+/* conocimientos */
+
+.container__conocimientos{
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    font-size: 23px;
+    font-weight: bold;
+}
+.container__lorem{
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+.container__lorem p{
+    display: flex;
+    text-align: center;
+    font-size: 1.5em;
+}
+.container__logos{
+    display: flex;
+    justify-content: center;
+}
+
+.container__logos img{
+    background-color: rgb(236, 230, 230);
+    padding: 2em;
+    border: #851e90 4px solid;
+
+    height: 200px;
+    margin-top: 40px;
+}
