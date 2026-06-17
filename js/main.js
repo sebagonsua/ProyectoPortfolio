@@ -1,8 +1,8 @@
 const typed = new Typed('.typed', {
 	strings: [
-		'<i class="soy">Desarrollador web</i>',
-		'<i class="soy">Diseñador</i>',
-		'<i class="soy">Editor de videos</i>',
+		'<i class="soy">Desarrollador Web</i>',
+		'<i class="soy">Analista en Tecnologías de la Información</i>',
+		'<i class="soy">Soporte de TI</i>',
 	],
 	typeSpeed: 130,
 	startDelay: 1200,

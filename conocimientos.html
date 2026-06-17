@@ -1,57 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGW Portfolio</title>
-    <link rel="stylesheet" href="estilosconocimientos.css">
+    <title>Conocimientos — Sebastián González</title>
+    <meta name="description" content="Lenguajes, frameworks y herramientas que maneja Sebastián González: HTML, CSS, JavaScript, React, C#, SQL Server, GeneXus y más.">
     <link rel="icon" href="media/icon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/conocimientos.css">
 </head>
 <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+
     <header class="header">
         <div class="header__container">
             <nav class="nav">
-                <a href="" class="logo nav-link"></a>
-                <ul class="nav__menu">
+                <a href="index.html" class="logo">SG.</a>
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav__menu" id="nav-menu">
                     <li class="nav__menu-item">
-                        <a href="index.html" class="nav__menu-link nav-link">Sobre mi</a>
+                        <a href="index.html" class="nav__menu-link nav-link">Sobre mí</a>
                     </li>
                     <li class="nav__menu-item">
-                        <a href="conocimientos.html" class="nav__menu-link nav-link">Conocimientos</a>
+                        <a href="conocimientos.html" class="nav__menu-link nav-link is-active">Conocimientos</a>
                     </li>
-                    <li class="nav__menu-item">  
+                    <li class="nav__menu-item">
                         <a href="proyectos.html" class="nav__menu-link nav-link">Proyectos</a>
                     </li>
-                    <li class="nav__menu-item"> 
+                    <li class="nav__menu-item">
                         <a href="contacto.html" class="nav__menu-link nav-link">Contacto</a>
                     </li>
                 </ul>
             </nav>
         </div>
-    </header>  
+    </header>
 
-    <div class="container__conocimientos">
-        <H2>Desarrollo Web</H2>
+    <div class="bg-blobs" aria-hidden="true">
+        <span></span><span></span><span></span>
     </div>
-    
-    <div class="container__lorem">
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, repudiandae?Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, dolore!</p>
-    </div>
-    <div class="container__logos">
-        <img src="media/logos.png" alt="">
-    </div>    
-   
-    <div class="container__conocimientos">
-        <H2>Diseno</H2>
-    </div>
-    
-    <div class="container__lorem">
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, repudiandae?Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam, dolore!</p>
-    </div>
-    <div class="container__logos">
-        <img src="media/logos.png" alt="">
-    </div>    
-   
+
+    <main id="main">
+        <section class="conocimientos-intro">
+            <h1>Conocimientos</h1>
+            <p>Estas son las tecnologías y herramientas con las que vengo trabajando en la universidad, en proyectos freelance y en mis trabajos de soporte técnico.</p>
+        </section>
+
+        <section class="skills" aria-labelledby="skills-lenguajes">
+            <h2 id="skills-lenguajes" class="section-title">Lenguajes y Tecnologías</h2>
+            <ul class="skills__list">
+                <li class="skill-chip">HTML</li>
+                <li class="skill-chip">CSS · Bootstrap</li>
+                <li class="skill-chip">JavaScript (POO)</li>
+                <li class="skill-chip">ReactJS</li>
+                <li class="skill-chip">C# · ASP.NET MVC</li>
+                <li class="skill-chip">SQL Server</li>
+                <li class="skill-chip">GeneXus</li>
+                <li class="skill-chip">Ionic</li>
+            </ul>
+        </section>
+
+        <section class="skills" aria-labelledby="skills-arquitectura">
+            <h2 id="skills-arquitectura" class="section-title">Frameworks y Arquitectura</h2>
+            <ul class="skills__list">
+                <li class="skill-chip">Patrones SOLID</li>
+                <li class="skill-chip">Arquitectura .NET</li>
+                <li class="skill-chip">Integración de API REST</li>
+                <li class="skill-chip">Análisis de sistemas</li>
+                <li class="skill-chip">Modelado UML</li>
+            </ul>
+        </section>
+
+        <section class="skills" aria-labelledby="skills-herramientas">
+            <h2 id="skills-herramientas" class="section-title">Herramientas y Plataformas</h2>
+            <ul class="skills__list">
+                <li class="skill-chip">GitHub</li>
+                <li class="skill-chip">Postman</li>
+                <li class="skill-chip">Adobe Photoshop</li>
+                <li class="skill-chip">AWS</li>
+                <li class="skill-chip">Azure</li>
+                <li class="skill-chip">Active Directory</li>
+                <li class="skill-chip">MS Office</li>
+            </ul>
+        </section>
+
+        <section class="education glass-card" aria-labelledby="education-title">
+            <h2 id="education-title" class="section-title">Educación</h2>
+            <div class="education__item">
+                <h3>Analista en Tecnologías de la Información</h3>
+                <p>Universidad ORT Uruguay</p>
+                <p class="education__meta">Marzo 2023 – en curso · Promedio 83/100</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Sebastián González</p>
+        <div class="site-footer__social">
+            <a href="mailto:sebagonsua@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/sebastiangonzalezsuarez/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sebaegonzalez" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
 </body>
 </html>

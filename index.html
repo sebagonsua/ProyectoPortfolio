@@ -1,74 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGW Portfolio</title>
-    <link rel="stylesheet" href="estilos.css">
+    <title>Sebastián González — Desarrollador Web</title>
+    <meta name="description" content="Portfolio de Sebastián González, estudiante de Analista en Tecnologías de la Información y desarrollador web freelance en Montevideo, Uruguay.">
     <link rel="icon" href="media/icon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/inicio.css">
 </head>
-
 <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+
     <header class="header">
         <div class="header__container">
             <nav class="nav">
-                <a href="" class="logo nav-link"></a>
-                <ul class="nav__menu">
+                <a href="index.html" class="logo">SG.</a>
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav__menu" id="nav-menu">
                     <li class="nav__menu-item">
-                        <a href="index.html" class="nav__menu-link nav-link">Sobre mi</a>
+                        <a href="index.html" class="nav__menu-link nav-link is-active">Sobre mí</a>
                     </li>
                     <li class="nav__menu-item">
                         <a href="conocimientos.html" class="nav__menu-link nav-link">Conocimientos</a>
                     </li>
-                    <li class="nav__menu-item">  
+                    <li class="nav__menu-item">
                         <a href="proyectos.html" class="nav__menu-link nav-link">Proyectos</a>
                     </li>
-                    <li class="nav__menu-item"> 
+                    <li class="nav__menu-item">
                         <a href="contacto.html" class="nav__menu-link nav-link">Contacto</a>
                     </li>
                 </ul>
             </nav>
         </div>
-    </header>  
-    
-<section id="yo-soy-titulo">
-    <div class="contenedor-texto">
-        <h2 class="titulo"><br>Yo soy<span class="typed"></span></h2>
-    </div>    
-    <div class="contenedor-lorem">
-    <p>Lorem ipsum dolor sit amet consectetur usamus vel dolorem, veritatis quo placeat delectus fugit iusto ea explicabo minus aperiam tempore tenetur expedita quidem quibusdam ipsa ratione.</p>
+    </header>
+
+    <div class="bg-blobs" aria-hidden="true">
+        <span></span><span></span><span></span>
     </div>
-<section>
 
-<div class="container__background-triangle">
-    <div class="triangle triangle1"></div>
-    <div class="triangle triangle2"></div>
-    <div class="triangle triangle3"></div>
-</div>
+    <main id="main">
+        <section id="hero" class="hero">
+            <h1 class="hero__title">Hola, soy Sebastián<br><span class="typed"></span></h1>
+            <p class="hero__subtitle">Estudiante de Analista en Tecnologías de la Información, freelance en desarrollo web y siempre con ganas de aprender algo nuevo.</p>
+        </section>
 
-    <div class="container__card">
-        <div class="card">
-            <div class="cover__card">
-                <img src="media/foto.jpeg" alt="">
+        <section class="about" aria-label="Sobre mí">
+            <div class="about__card glass-card">
+                <div class="about__cover">
+                    <img src="media/foto.jpeg" alt="Foto de Sebastián González">
+                </div>
+                <h2>Sobre mí</h2>
+                <p>Trabajo en el área de soporte técnico y de a poco me fui metiendo en el desarrollo web por mi cuenta. Me gusta estar en constante aprendizaje dentro del mundo IT: hoy en día disfruto construir cosas con HTML, CSS, JavaScript, React y C#.</p>
+                <hr>
+                <div class="about__footer">
+                    <h3>Sebastián González</h3>
+                    <i>Analista en TI · Universidad ORT</i>
+                </div>
             </div>
-            <h2>Sobre mí</h2>
-            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis, omnis.Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt, incidunt!</p>
-            <hr>
-            <div class="footer__card">
-                <h3>Sebastián González</h3>
-                <i>21 años</i>
-            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Sebastián González</p>
+        <div class="site-footer__social">
+            <a href="mailto:sebagonsua@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/sebastiangonzalezsuarez/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sebaegonzalez" target="_blank" rel="noopener">GitHub</a>
         </div>
-    </div>
-    
-    <div class="audio-contenedor">
-        <audio controls autoplay>
-            <source src="media/thunder.mp3" type="audio/mpeg">
-        </audio>
-    </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="js/main.js"></script>
+    <script src="js/nav.js"></script>
 </body>
 </html>

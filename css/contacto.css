@@ -1,0 +1,66 @@
+/* página: Contacto */
+
+.contacto-intro {
+  text-align: center;
+  padding: 24px 0 40px;
+}
+
+.contacto-intro h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.contacto-intro p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--color-text-soft);
+  font-size: 1.1em;
+}
+
+.contacto-card {
+  max-width: 520px;
+  margin: 0 auto 80px;
+}
+
+.contacto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contacto-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.contacto-item:hover {
+  transform: translateX(4px);
+  background: rgba(133, 30, 144, 0.12);
+}
+
+.contacto-item__label {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.contacto-item__value {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 480px) {
+  .contacto-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

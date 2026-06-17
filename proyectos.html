@@ -1,121 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGW Portfolio</title>
-    <link rel="stylesheet" href="estilosproyectos.css">
+    <title>Proyectos — Sebastián González</title>
+    <meta name="description" content="Proyectos web desarrollados por Sebastián González.">
     <link rel="icon" href="media/icon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/proyectos.css">
 </head>
 <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+
     <header class="header">
         <div class="header__container">
             <nav class="nav">
-                <a href="" class="logo nav-link"></a>
-                <ul class="nav__menu">
+                <a href="index.html" class="logo">SG.</a>
+                <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav__menu" id="nav-menu">
                     <li class="nav__menu-item">
-                        <a href="index.html" class="nav__menu-link nav-link">Sobre mi</a>
+                        <a href="index.html" class="nav__menu-link nav-link">Sobre mí</a>
                     </li>
                     <li class="nav__menu-item">
                         <a href="conocimientos.html" class="nav__menu-link nav-link">Conocimientos</a>
                     </li>
-                    <li class="nav__menu-item">  
-                        <a href="proyectos.html" class="nav__menu-link nav-link">Proyectos</a>
+                    <li class="nav__menu-item">
+                        <a href="proyectos.html" class="nav__menu-link nav-link is-active">Proyectos</a>
                     </li>
-                    <li class="nav__menu-item"> 
+                    <li class="nav__menu-item">
                         <a href="contacto.html" class="nav__menu-link nav-link">Contacto</a>
                     </li>
                 </ul>
             </nav>
         </div>
-    </header> 
+    </header>
 
-    <div class="container__fotos">
-        <img src="media/compu.png" alt="">
-        <p>Todos mis trabajos son full responsive, lo que quiere decir que están completamente adaptados tanto para dispositivos móviles como para ordenadores.</p>
+    <div class="bg-blobs" aria-hidden="true">
+        <span></span><span></span><span></span>
     </div>
 
-    <section id="portfolio">
-        <h3 class="titulo-seccion">MIS PROYECTOS</h3> 
-        <div class="fila">
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
+    <main id="main">
+        <section class="responsive-intro">
+            <img src="media/compu.png" alt="Ilustración de una laptop y un celular mostrando un sitio web">
+            <p>Mis proyectos están pensados para verse bien tanto en computadoras como en dispositivos móviles.</p>
+        </section>
+
+        <section id="portfolio">
+            <h2 class="section-title">Mis Proyectos</h2>
+            <div class="proyectos-grid">
+                <!-- TODO: reemplazar href="#" por el link real del proyecto -->
+                <a class="proyecto-card" href="#">
+                    <div class="proyecto-card__cover">
+                        <img src="media/hielo.jpg" alt="Captura de pantalla del sitio web Fábrica de Hielos Norte">
+                    </div>
+                    <div class="proyecto-card__info">
+                        <h3>Fábrica de Hielos Norte</h3>
+                        <p>Sitio institucional con presentación de la empresa, servicios y contacto.</p>
+                        <span class="proyecto-card__tags">HTML · CSS</span>
+                    </div>
+                </a>
+
+                <!-- TODO: completar con el próximo proyecto (imagen, descripción y link) -->
+                <a class="proyecto-card proyecto-card--placeholder" href="#">
+                    <div class="proyecto-card__plus" aria-hidden="true">+</div>
+                    <p>Agregá tu próximo proyecto</p>
+                </a>
+
+                <!-- TODO: completar con el próximo proyecto (imagen, descripción y link) -->
+                <a class="proyecto-card proyecto-card--placeholder" href="#">
+                    <div class="proyecto-card__plus" aria-hidden="true">+</div>
+                    <p>Agregá tu próximo proyecto</p>
+                </a>
             </div>
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/hielo.png" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-        </div>    
-        <div class="fila">
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-        </div>    
-        <div class="fila">
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-            <div class="proyecto">
-                <div class="overlay"></div>
-                <img src="media/estar.jpeg" alt="">
-                <div class="info">
-                    <h4>Descripcion del Proyecto</h4>
-                    <p>Diseno web</p>
-                </div>
-            </div>
-        </div>    
-    </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Sebastián González</p>
+        <div class="site-footer__social">
+            <a href="mailto:sebagonsua@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/sebastiangonzalezsuarez/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/sebaegonzalez" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
 </body>
 </html>
