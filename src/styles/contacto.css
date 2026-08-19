@@ -1,0 +1,69 @@
+/* página: Contacto */
+
+.contacto-card {
+  max-width: 520px;
+  margin: 40px auto 80px;
+}
+
+.contacto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contacto-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 44px 16px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg-soft);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.contacto-item::after {
+  content: "→";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+  color: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.contacto-item:hover,
+.contacto-item:focus-visible {
+  transform: translateX(4px);
+  background: rgba(var(--color-primary-rgb), 0.12);
+  box-shadow: 0 8px 22px rgba(var(--color-primary-dark-rgb), 0.14);
+}
+
+.contacto-item:hover::after,
+.contacto-item:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(3px);
+}
+
+.contacto-item__label {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.contacto-item__value {
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+
+@media (max-width: 480px) {
+  .contacto-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

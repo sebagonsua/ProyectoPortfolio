@@ -1,0 +1,5 @@
+# ⚠️ Al publicar: reemplazá TUDOMINIO.com por tu dominio real
+User-agent: *
+Allow: /
+
+Sitemap: https://TUDOMINIO.com/sitemap.xml
