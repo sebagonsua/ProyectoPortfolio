@@ -1,0 +1,462 @@
+/* página: Proyectos */
+
+/* --------------------------------------------------------------------------
+   Intro: el objeto 3D (marca de GitHub en Proyectos, libro en Conocimientos)
+   tratado como pieza física: tilt con el puntero, halo que lo sigue y charco
+   de luz que lo apoya. Todo el movimiento vive en cuatro custom properties
+   que sólo alimentan transforms y gradientes: cero layout, cero repintado.
+   -------------------------------------------------------------------------- */
+
+/* registrar las variables permite interpolarlas: el tilt gana inercia y todas
+   las capas (rotación, halo, sombra, brillo) se mueven en el mismo tiempo */
+@property --tx {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+@property --ty {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+@property --nx {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+@property --ny {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+.gh-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 56px);
+  padding: 24px 0 56px;
+}
+
+.gh-intro__visual {
+  --tx: 0deg;
+  --ty: 0deg;
+  --nx: 0;
+  --ny: 0;
+  position: relative;
+  /* ancho acotado: el objeto es compacto y el halo no debe estirarse */
+  flex: 0 1 min(340px, 74vw);
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  transition:
+    --tx 320ms var(--ease-out),
+    --ty 320ms var(--ease-out),
+    --nx 320ms var(--ease-out),
+    --ny 320ms var(--ease-out);
+}
+
+/* halo: iluminación ambiental que reacciona al puntero, detrás del objeto */
+.gh-intro__halo {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(var(--color-primary-light-rgb), 0.42),
+    rgba(var(--color-primary-rgb), 0.16) 45%,
+    transparent 70%
+  );
+  filter: blur(26px);
+  opacity: 0.55;
+  transform: translate3d(calc(var(--nx) * -14px), calc(var(--ny) * -14px), 0);
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.gh-intro__visual:hover .gh-intro__halo {
+  opacity: 0.85;
+}
+
+/* stage: recibe la inclinación; el float queda en una capa interna para que
+   la animación infinita y el tilt no compitan por la misma propiedad */
+.gh-intro__stage {
+  position: relative;
+  z-index: 1; /* por encima del halo y del charco de luz */
+  transform-style: preserve-3d;
+  transform: rotateX(var(--ty)) rotateY(var(--tx));
+}
+
+.gh-intro__float {
+  animation: gentle-float 7s var(--ease-io) infinite alternate;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Objeto sólido a partir de una silueta: la misma máscara pintada en tres
+   capas (canto, cara y brillo especular) separadas en Z. La pieza hereda la
+   paleta en vez de imponer los colores del archivo original.
+   Cada variante sólo declara su silueta y su proporción.
+   -------------------------------------------------------------------------- */
+
+.mark3d {
+  --ratio: 1;
+  position: relative;
+  width: min(280px, 62vw);
+  aspect-ratio: var(--ratio);
+  transform-style: preserve-3d;
+  transform: translateZ(40px);
+  filter: drop-shadow(0 20px 24px rgba(var(--color-primary-dark-rgb), 0.45));
+}
+
+.mark3d--github {
+  --mark: url("../assets/media/github-mark.webp");
+}
+
+/* medallón: el libro queda calado, así que el fondo se ve a través del hueco */
+.mark3d--libro {
+  --mark: url("../assets/media/libro-badge.webp");
+}
+
+.mark3d > span {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: var(--mark);
+  mask-image: var(--mark);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* canto: da espesor al objeto, detrás de la cara */
+.mark3d__edge {
+  background: var(--color-primary-dark);
+  transform: translateZ(-24px) scale(1.015);
+  opacity: 0.9;
+}
+
+/* cara: la superficie iluminada */
+.mark3d__face {
+  background: linear-gradient(
+    155deg,
+    var(--color-primary-light) 0%,
+    var(--color-primary) 52%,
+    var(--color-primary-dark) 78%,
+    var(--color-primary) 100%
+  );
+}
+
+/* brillo especular: se desplaza según la inclinación, como luz real */
+.mark3d__gloss {
+  background: radial-gradient(
+    circle at calc(50% + var(--nx) * -34%) calc(38% + var(--ny) * -34%),
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.08) 30%,
+    transparent 54%
+  );
+  transform: translateZ(1px);
+}
+
+/* charco de luz: apoya el objeto en el fondo y le da peso */
+.gh-intro__pool {
+  position: absolute;
+  bottom: 6%;
+  width: 52%;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(var(--color-primary-light-rgb), 0.5),
+    transparent 72%
+  );
+  filter: blur(12px);
+  opacity: 0.6;
+  transform: translate3d(calc(var(--nx) * 10px), 0, 0);
+}
+
+@keyframes gentle-float {
+  from {
+    transform: translateY(-6px) rotate(-0.5deg);
+  }
+  to {
+    transform: translateY(8px) rotate(0.5deg);
+  }
+}
+
+.gh-intro__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex: 0 1 420px;
+  max-width: 420px;
+  text-align: center;
+}
+
+.gh-intro__lead {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.gh-intro__note {
+  margin: 0;
+  font-size: 1.02em;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-intro__float {
+    animation: none;
+  }
+
+  .gh-intro__visual,
+  .gh-intro__halo {
+    transition: none;
+  }
+}
+
+/* enlace al perfil de GitHub */
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  background: var(--glass-flat-soft);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.22);
+  box-shadow: 0 8px 22px rgba(var(--color-primary-dark-rgb), 0.14), inset 0 1px 0 var(--glass-inner);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.github-link:hover {
+  transform: translateY(-2px);
+  background: rgba(var(--color-primary-rgb), 0.12);
+  border-color: rgba(var(--color-primary-light-rgb), 0.55);
+  box-shadow: 0 12px 28px rgba(var(--color-primary-dark-rgb), 0.22), inset 0 1px 0 var(--glass-inner);
+}
+
+.github-link:active {
+  transform: translateY(0);
+}
+
+.github-link__icon,
+.github-link__arrow {
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.github-link__icon {
+  width: 18px;
+  height: 18px;
+}
+
+.github-link__arrow {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+
+.github-link:hover .github-link__icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.github-link:hover .github-link__arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .github-link,
+  .github-link__icon,
+  .github-link__arrow {
+    transition: none;
+  }
+
+  .github-link:hover,
+  .github-link:hover .github-link__icon,
+  .github-link:hover .github-link__arrow {
+    transform: none;
+  }
+}
+
+#portfolio {
+  padding-bottom: 80px;
+}
+
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+@media (min-width: 600px) {
+  .proyectos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .proyectos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.proyecto-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  color: var(--color-text);
+  background: var(--glass-flat);
+  border: 1px solid transparent;
+  border-top-color: var(--glass-border);
+  border-left-color: var(--glass-border);
+  box-shadow: 0 14px 34px rgba(var(--color-primary-dark-rgb), 0.18), inset 0 1px 0 var(--glass-inner);
+  /* sin backdrop-filter: la portada tapa el fondo igual y el scroll va más suelto */
+}
+
+.proyecto-card__cover {
+  height: 180px;
+  overflow: hidden;
+}
+
+.proyecto-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.proyecto-card__cover--placeholder {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-primary-rgb), 0.25),
+    rgba(var(--color-primary-dark-rgb), 0.35)
+  );
+}
+
+.proyecto-card__cover--placeholder span {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.proyecto-card__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+}
+
+.proyecto-card__info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.proyecto-card__info p {
+  font-size: 13px;
+  color: var(--color-text-soft);
+  margin-bottom: 14px;
+}
+
+.proyecto-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.proyecto-card__tags li {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(var(--color-primary-rgb), 0.1);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.18);
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.proyecto-card__tags li:hover {
+  background: rgba(var(--color-primary-rgb), 0.18);
+  border-color: rgba(var(--color-primary-light-rgb), 0.5);
+}
+
+/* tarjeta "próximamente" */
+.proyecto-card--soon {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  border: 1.5px dashed rgba(var(--color-primary-light-rgb), 0.7);
+  background: var(--glass-bg-soft);
+  color: var(--color-text-soft);
+  text-align: center;
+  padding: 24px;
+}
+
+.proyecto-card__plus {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-accent);
+  border: 1.5px dashed rgba(var(--color-primary-light-rgb), 0.7);
+  animation: soft-pulse 3.2s var(--ease-io) infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .gh-intro {
+    gap: 20px;
+    padding-bottom: 36px;
+  }
+
+  .mark3d {
+    width: min(230px, 58vw);
+  }
+
+  .gh-intro__note {
+    font-size: 0.98em;
+  }
+}
